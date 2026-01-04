@@ -1,0 +1,257 @@
+/* ---------------------- GLOBAL ---------------------- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(to bottom, #f4f4f9, #e6ecf0);
+    color: #333;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ---------------------- HEADER ---------------------- */
+header {
+    background-color: #1f3c88;
+    color: #fff;
+    padding: 30px 20px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    font-size: 2.2rem;
+    font-weight: bold;
+}
+
+header #welcome {
+    margin-top: 10px;
+    font-size: 1rem;
+}
+
+header button {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background-color: #e74c3c;
+    border: none;
+    padding: 10px 20px;
+    color: #fff;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+header button:hover {
+    background-color: #c0392b;
+    transform: translateY(-2px);
+}
+
+/* ---------------------- NAV ---------------------- */
+nav {
+    background-color: #0d1f4a;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+nav ul {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    flex-wrap: wrap;
+}
+
+nav li {
+    margin: 5px 10px;
+}
+
+nav a {
+    display: block;
+    color: #fff;
+    padding: 12px 20px;
+    font-weight: 600;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+nav a:hover {
+    background-color: #1f3c88;
+    transform: scale(1.05);
+}
+
+/* ---------------------- MAIN ---------------------- */
+main {
+    padding: 40px 20px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+main p {
+    font-size: 1.2rem;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* ---------------------- CARDS ---------------------- */
+#destinationContainer {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    overflow: hidden;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-bottom: 1px solid #ddd;
+}
+
+.card h3 {
+    color: #1f3c88;
+    margin: 15px 0 5px 0;
+    font-size: 1.4rem;
+}
+
+.card p {
+    margin: 5px 15px 10px 15px;
+    font-size: 0.95rem;
+    color: #555;
+}
+
+.card button {
+    margin: 15px;
+    padding: 12px;
+    background-color: #1f3c88;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.card button:hover {
+    background-color: #1abc9c;
+    transform: translateY(-2px);
+}
+
+/* ---------------------- FORMS ---------------------- */
+form {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    max-width: 500px;
+    margin: 20px auto;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+form h1 {
+    margin-bottom: 20px;
+    text-align: center;
+    color: #1f3c88;
+}
+
+form input, form select {
+    width: 100%;
+    padding: 12px 15px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+form input:focus, form select:focus {
+    border-color: #1abc9c;
+    box-shadow: 0 0 8px rgba(26,188,156,0.3);
+    outline: none;
+}
+
+form button {
+    width: 100%;
+    padding: 12px;
+    background-color: #1f3c88;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1rem;
+    margin-top: 15px;
+    transition: all 0.3s ease;
+}
+
+form button:hover {
+    background-color: #1abc9c;
+}
+
+/* ---------------------- TABLES ---------------------- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+table th, table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+table th {
+    background-color: #1f3c88;
+    color: #fff;
+}
+
+table tr:hover {
+    background-color: #f1f5f9;
+}
+
+/* ---------------------- FOOTER ---------------------- */
+footer {
+    background-color: #0d1f4a;
+    color: #fff;
+    padding: 25px 20px;
+    text-align: center;
+    margin-top: 40px;
+}
+
+/* ---------------------- RESPONSIVE ---------------------- */
+@media (max-width: 768px) {
+    nav ul {
+        flex-direction: column;
+    }
+
+    header button {
+        position: static;
+        margin-top: 10px;
+    }
+
+    .card img {
+        height: 180px;
+    }
+}

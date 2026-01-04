@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/api.js') }}" defer></script>
+    <style>
+        /* Table styling */
+        table { border-collapse: collapse; width: 100%; }
+        th, td { padding: 8px; text-align: left; border: 1px solid #ddd; }
+        th { background-color: #f2f2f2; }
+
+        /* Payment status colors */
+        .status-paid { color: green; font-weight: bold; }
+        .status-pending { color: red; font-weight: bold; }
+
+        /* Confirm button */
+        button {
+            padding: 5px 10px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Admin Dashboard</h1>
+
+<section>
+    <h2 id="adminSectionTitle"></h2>
+    <table>
+        <thead id="tableHead"></thead>
+        <tbody id="reservationTable"></tbody>
+    </table>
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+    const admin = JSON.parse(localStorage.getItem("admin"));
+
+    if (!admin) {
+        alert("Accès admin requis");
+        window.location.href = "/";
+        return;
+    }
+
+    if (admin.action === "Manage Reservations") {
+        loadReservations();
+    } 
+    else if (admin.action === "Manage Payments") {
+        loadPayments();
+    } 
+    else {
+        alert("Action admin inconnue");
+    }
+});
+
+// ---------- LOAD RESERVATIONS ----------
+async function loadReservations() {
+    document.querySelector("#adminSectionTitle").innerText = "Reservations";
+
+    const tableHead = document.getElementById("tableHead");
+    tableHead.innerHTML = `
+        <tr>
+            <th>ID</th>
+            <th>Client</th>
+            <th>Destination</th>
+            <th>Montant</th>
+        </tr>
+    `;
+
+    const res = await fetch("/api/admin/reservations");
+    const data = await res.json();
+
+    const table = document.getElementById("reservationTable");
+    table.innerHTML = "";
+
+    data.forEach(r => {
+        table.innerHTML += `
+            <tr>
+                <td>${r.id_reservation}</td>
+                <td>${r.username}</td>
+                <td>${r.destination_name}</td>
+                <td>${r.montant_total} MAD</td>
+            </tr>
+        `;
+    });
+}
+
+// ---------- LOAD PAYMENTS ----------
+async function loadPayments() {
+    document.querySelector("#adminSectionTitle").innerText = "Payments";
+
+    const tableHead = document.getElementById("tableHead");
+    tableHead.innerHTML = `
+        <tr>
+            <th>ID</th>
+            <th>Montant</th>
+            <th>Status</th>
+            <th>Date</th>
+            <th>Action</th>
+        </tr>
+    `;
+
+    const res = await fetch("/api/admin/payments");
+    const data = await res.json();
+
+    const table = document.getElementById("reservationTable");
+    table.innerHTML = "";
+
+    data.forEach(p => {
+        const statusClass = p.status.toLowerCase() === 'paid' ? 'status-paid' : 'status-pending';
+        const buttonHTML = p.status.toLowerCase() === 'pending' 
+            ? `<button onclick="confirmPayment(${p.id_paiement})">Confirm</button>` 
+            : '-';
+
+        table.innerHTML += `
+            <tr>
+                <td>${p.id_paiement}</td>
+                <td>${p.amount} MAD</td>
+                <td class="${statusClass}">${p.status}</td>
+                <td>${new Date(p.payment_date).toLocaleDateString()}</td>
+                <td>${buttonHTML}</td>
+            </tr>
+        `;
+    });
+}
+
+// ---------- CONFIRM PAYMENT ----------
+async function confirmPayment(id_paiement) {
+    const admin = JSON.parse(localStorage.getItem("admin"));
+    if (!admin) return alert("Admin non connecté");
+
+    const res = await fetch("/api/admin/confirm-payment", {
+        method: "PUT",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({id_paiement, id_admin: admin.id_admin})
+    });
+
+    if (res.ok) {
+        alert("Paiement confirmé !");
+        loadPayments(); // refresh the table
+    } else {
+        const error = await res.json();
+        alert("Erreur: " + (error.message || JSON.stringify(error)));
+    }
+}
+</script>
+
+</body>
+</html>

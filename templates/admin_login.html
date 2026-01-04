@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Login - Agence de Voyage</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/api.js') }}" defer></script>
+    <style>
+        /* Specific style for admin login */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(to right, #1f3c88, #1abc9c);
+        }
+
+        .login-container {
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            width: 350px;
+            text-align: center;
+        }
+
+        .login-container h1 {
+            color: #1f3c88;
+            margin-bottom: 25px;
+        }
+
+        .login-container input {
+            width: 100%;
+            padding: 12px 15px;
+            margin: 12px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .login-container input:focus {
+            border-color: #1abc9c;
+            box-shadow: 0 0 8px rgba(26,188,156,0.3);
+            outline: none;
+        }
+
+        .login-container button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            background-color: #1f3c88;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .login-container button:hover {
+            background-color: #1abc9c;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-container">
+    <h1>Admin Login</h1>
+    <input type="text" id="admin_name" placeholder="Nom d'admin">
+    <button onclick="login()">Se connecter</button>
+</div>
+
+<script>
+async function login() {
+    const admin_name = document.getElementById("admin_name").value.trim();
+
+    if (!admin_name) {
+        alert("Veuillez entrer le nom d'admin.");
+        return;
+    }
+
+    try {
+        const res = await fetch("/api/admin/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ admin_name })
+        });
+
+        const data = await res.json();
+
+        if (res.ok) {
+            localStorage.setItem("admin", JSON.stringify(data));
+            window.location.href = "/admin";
+        } else {
+            alert(data.message || "Admin non trouvé");
+        }
+    } catch (err) {
+        alert("Erreur de connexion.");
+        console.error(err);
+    }
+}
+</script>
+
+</body>
+</html>
